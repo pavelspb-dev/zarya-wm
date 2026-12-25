@@ -1,4 +1,5 @@
 #!/bin/bash
+mkdir -p build
 gcc -Wall -Wextra -Werror -std=c23 \
     -Isrc \
     src/main.c \
