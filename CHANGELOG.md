@@ -11,6 +11,7 @@
 
 ### Исправлено
 - https://github.com/pavelspb-dev/zarya-wm/issues/1 Некорректное закрытие окон, поддерживающих WM_DELETE_WINDOW
+- https://github.com/pavelspb-dev/zarya-wm/issues/2 _NET_ACTIVE_WINDOW и _NET_CLIENT_LIST не обновляются без WM_DELETE_WINDOW
 
 ## [0.1] — 2027-01-01
 
