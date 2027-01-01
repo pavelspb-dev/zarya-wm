@@ -8,7 +8,7 @@ int main(int argc, char **argv)
 {
     if (argc != 2)
     {
-        fprintf(stderr, "Использование: %screen <картинка.jpg>\n", argv[0]);
+        fprintf(stderr, "Использование: %s <картинка.jpg>\n", argv[0]);
         return 1;
     }
 
