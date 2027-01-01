@@ -2,16 +2,26 @@ name: Build
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Клонировать репозиторий
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git clone --depth=1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
 
       - name: Зависимости
-        run: sudo apt-get update && sudo apt-get install -y gcc pkg-config libxcb1-dev
+        run: sudo apt-get update && sudo apt-get install -y gcc-14 pkg-config libxcb1-dev
+
+      - name: Компилятор по умолчанию
+        run: sudo ln -sf /usr/bin/gcc-14 /usr/bin/gcc
 
       - name: Сборка
         run: ./build.sh
