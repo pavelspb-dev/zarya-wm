@@ -355,15 +355,6 @@ void window_down(window_t *window)
 
 void window_delete(window_t *window)
 {
-    if (window->parent)
-    {
-        window->parent->next = window->next;
-    }
-    else
-    {
-        wm.window_ptr = window->next;
-    }
-
     if (window->support_wm_delete_window)
     {
         xcb_client_message_event_t msg = {
@@ -378,12 +369,25 @@ void window_delete(window_t *window)
     }
     else
     {
+        if (window->parent)
+        {
+            window->parent->next = window->next;
+        }
+        else
+        {
+            wm.window_ptr = window->next;
+        }
+
+        if (window->next)
+        {
+            window->next->parent = window->parent;
+        }
+
         xcb_destroy_window(wm.conn, window->client);
+        if (window->support_decor) {xcb_destroy_window(wm.conn, window->frame);}
+
+        free(window);
     }
-
-    if (window->support_decor) {xcb_destroy_window(wm.conn, window->frame);}
-
-    free(window);
 }
 
 void window_apply_pending_motion()

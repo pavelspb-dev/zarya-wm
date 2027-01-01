@@ -179,7 +179,23 @@ void handle_destroy_notify(xcb_destroy_notify_event_t *event)
     window_t *window = window_find_by_client(event->window);
     if (!window) {return;}
 
-    window_delete(window);
+    if (window->parent)
+    {
+        window->parent->next = window->next;
+    }
+    else
+    {
+        wm.window_ptr = window->next;
+    }
+
+    if (window->next)
+    {
+        window->next->parent = window->parent;
+    }
+
+    if (window->support_decor) {xcb_destroy_window(wm.conn, window->frame);}
+
+    free(window);
 
     update_windows_list();
 
@@ -456,19 +472,7 @@ void handle_client_message(xcb_client_message_event_t *msg)
 
     if (msg->type == wm.atoms.net_close_window)
     {
-        if (window->support_wm_delete_window)
-        {
-            xcb_client_message_event_t msg2client = {
-                .response_type = XCB_CLIENT_MESSAGE,
-                .format = 32,
-                .window = window->client,
-                .type = wm.atoms.wm_protocols,
-                .data = {.data32 = {wm.atoms.wm_delete_window, XCB_CURRENT_TIME}}
-            };
-
-            xcb_send_event(wm.conn, 0, window->client, XCB_EVENT_MASK_NO_EVENT, (const char *)&msg2client);
-        }
-        else {window_delete(window);}
+        window_delete(window);
     }
     else if (msg->type == wm.atoms.net_active_window)
     {
