@@ -195,8 +195,6 @@ void handle_destroy_notify(xcb_destroy_notify_event_t *event)
 
     if (window->support_decor) {xcb_destroy_window(wm.conn, window->frame);}
 
-    free(window);
-
     update_windows_list();
 
     if (wm.active_window == event->window)
@@ -211,6 +209,8 @@ void handle_destroy_notify(xcb_destroy_notify_event_t *event)
     {
         wm.resize.window = NULL;
     }
+
+    free(window);
 }
 
 void handle_unmap_notify(xcb_unmap_notify_event_t *event)
