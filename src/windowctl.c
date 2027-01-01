@@ -487,7 +487,7 @@ void window_apply_pending_motion()
                 uint32_t new_vals_frame_dl[] = {window->current.x, window->current.width, window->current.height};
                 xcb_configure_window(wm.conn, window->frame, XCB_CONFIG_WINDOW_X | XCB_CONFIG_WINDOW_WIDTH | XCB_CONFIG_WINDOW_HEIGHT, new_vals_frame_dl);
                 uint32_t new_vals_dl[] = {window->current.width - (window->support_decor? (2 * BORDER_WIDTH):0), window->current.height - \
-                                                                                    (window->support_decor? (BORDER_WIDTH - HEADER_HEIGHT):0)};
+                                                                                    (window->support_decor? (BORDER_WIDTH + HEADER_HEIGHT):0)};
 
                 xcb_configure_window(wm.conn, window->client, XCB_CONFIG_WINDOW_WIDTH | XCB_CONFIG_WINDOW_HEIGHT, new_vals_dl);
 
@@ -514,7 +514,7 @@ void window_apply_pending_motion()
                 uint32_t new_vals_frame_dr[] = {window->current.width, window->current.height};
                 xcb_configure_window(wm.conn, window->frame, XCB_CONFIG_WINDOW_WIDTH | XCB_CONFIG_WINDOW_HEIGHT, new_vals_frame_dr);
                 uint32_t new_vals_dr[] = {window->current.width - (window->support_decor? (2 * BORDER_WIDTH):0), window->current.height - \
-                                                                        (window->support_decor? (HEADER_HEIGHT - BORDER_WIDTH):0)};
+                                                                        (window->support_decor? (HEADER_HEIGHT + BORDER_WIDTH):0)};
                 xcb_configure_window(wm.conn, window->client, XCB_CONFIG_WINDOW_WIDTH | XCB_CONFIG_WINDOW_HEIGHT, new_vals_dr);
 
                 break;
