@@ -369,6 +369,13 @@ void window_delete(window_t *window)
     }
     else
     {
+        update_windows_list();
+
+        if (wm.active_window == window->client)
+        {
+            set_active_window(0);
+        }
+
         if (window->parent)
         {
             window->parent->next = window->next;
