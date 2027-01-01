@@ -369,11 +369,17 @@ void window_delete(window_t *window)
     }
     else
     {
-        update_windows_list();
-
         if (wm.active_window == window->client)
         {
             set_active_window(0);
+        }
+        if (wm.move.window == window)
+        {
+            wm.move.window = NULL;
+        }
+        if (wm.resize.window == window)
+        {
+            wm.resize.window = NULL;
         }
 
         if (window->parent)
@@ -389,6 +395,8 @@ void window_delete(window_t *window)
         {
             window->next->parent = window->parent;
         }
+
+        update_windows_list();
 
         xcb_destroy_window(wm.conn, window->client);
         if (window->support_decor) {xcb_destroy_window(wm.conn, window->frame);}

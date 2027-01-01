@@ -203,6 +203,14 @@ void handle_destroy_notify(xcb_destroy_notify_event_t *event)
     {
         set_active_window((xcb_window_t)0);
     }
+    if (wm.move.window == window)
+    {
+        wm.move.window = NULL;
+    }
+    if (wm.resize.window == window)
+    {
+        wm.resize.window = NULL;
+    }
 }
 
 void handle_unmap_notify(xcb_unmap_notify_event_t *event)
