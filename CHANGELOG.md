@@ -8,6 +8,7 @@
 
 ### Добавлено
 - run.sh для тестового запуска в Xephyr.
+- Отрисовка фона(.jpg) с помощью zarya-bg
 
 ### Исправлено
 - https://github.com/pavelspb-dev/zarya-wm/issues/1 Некорректное закрытие окон, поддерживающих WM_DELETE_WINDOW
