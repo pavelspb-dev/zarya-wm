@@ -4,9 +4,21 @@ void handle_map_request(xcb_map_request_event_t *event)
 {
     xcb_window_t client = event->window;
 
+    window_t *window = window_find_by_client(client);
+    if (window)
+    {
+        window_map(window);
+        if (window->support_active)
+        {
+            xcb_set_input_focus(wm.conn, XCB_INPUT_FOCUS_POINTER_ROOT, window->client, XCB_CURRENT_TIME);
+            set_active_window(client);
+        }
+        return;
+    }
+
     window_new(client);
 
-    window_t *window = window_find_by_client(client);
+    window = window_find_by_client(client);
     if (!window)
     {
         wm_log(ERROR, "[MapRequestHandler] Не удалось найти окно по ID клиента!");
