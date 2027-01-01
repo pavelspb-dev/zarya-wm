@@ -5,12 +5,11 @@ sleep 1.5
 DISPLAY=:87 build/zaryawm &
 ZARYAWM_PID=$!
 sleep 0.2
-echo "Запуск терминалов"
 DISPLAY=:87 alacritty &
-TERM1_PID=$!
-DISPLAY=:87 alacritty &
-TERM2_PID=$!
+APP_PID=$!
+DISPLAY=:87 build/zarya-bg bg/stdbg.jpg &
+BG_PID=$!
 wait "$ZARYAWM_PID"
-kill "$TERM1_PID"
-kill "$TERM2_PID"
-kill "$XEPHYR_PID"
+kill "$APP_PID" 2>/dev/null
+kill "$BG_PID" 2>/dev/null
+kill "$XEPHYR_PID" 2>/dev/null
