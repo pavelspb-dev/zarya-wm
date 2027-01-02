@@ -8,6 +8,6 @@ gcc -Wall -Wextra -Werror -std=c23 \
     src/eventctl.c \
     src/windowctl.c \
     src/visual.c \
-    $(pkg-config --cflags --libs xcb) \
-    $(pkg-config --libs xcb) \
+    src/keyboard.c \
+    $(pkg-config --cflags --libs xcb xcb-xkb) \
     -o build/zaryawm

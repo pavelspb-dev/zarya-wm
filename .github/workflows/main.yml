@@ -18,7 +18,7 @@ jobs:
         run: git clone --depth=1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
 
       - name: Зависимости
-        run: sudo apt-get update && sudo apt-get install -y gcc-14 pkg-config libxcb1-dev libjpeg-dev libjpeg-turbo8-dev
+        run: sudo apt-get update && sudo apt-get install -y gcc-14 pkg-config libxcb1-dev libjpeg-turbo8-dev libxcb-xkb-dev
 
       - name: Компилятор по умолчанию
         run: sudo ln -sf /usr/bin/gcc-14 /usr/bin/gcc

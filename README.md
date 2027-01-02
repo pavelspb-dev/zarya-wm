@@ -21,18 +21,19 @@ Zarya WM -- лёгкий оконный менеджер, написанный �
 - pkg-config
 - libxcb с заголовками
 - (опционально) libjpeg-turbo для zarya-bg
+- xkb
 
 ### Установка зависимостей
 
 ```bash
 # Debian/Ubuntu
-sudo apt install gcc pkg-config libxcb1-dev xserver-xephyr alacritty libjpeg-turbo8-dev
+sudo apt install gcc pkg-config libxcb1-dev xserver-xephyr alacritty libjpeg-turbo8-dev libxcb-xkb-dev
 
 # Fedora
-sudo dnf install gcc pkgconf-pkg-config libxcb-devel xorg-x11-server-Xephyr alacritty libjpeg-turbo-devel
+sudo dnf install gcc pkgconf-pkg-config libxcb-devel xorg-x11-server-Xephyr alacritty libjpeg-turbo-devel libxcb-xkb-devel
 
 # Arch Linux
-sudo pacman -S gcc pkgconf libxcb xorg-server-xephyr alacritty libjpeg-turbo
+sudo pacman -S gcc pkgconf libxcb xorg-server-xephyr alacritty libjpeg-turbo libxcb-xkb
 ```
 
 ### Компиляция
@@ -59,6 +60,9 @@ chmod +x ~/.xinitrc
 echo "exec /путь/к/zaryawm" >> ~/.xinitrc
 ```
 
+Рекоммендуется выполнить `setxkbmap us,ru`, чтобы переключение между раскладками работало.
+
+
 ## Структура проекта
 ```
 src/
@@ -68,6 +72,7 @@ src/
     windowctl.c/.h   - управление окнами: рамки, перетаскивание, ресайз, фокус
     ewmh.c/.h        - EWMH, ICCCM
     visual.c/.h      - визуальные ресурсы и примитивы отрисовки
+    keyboard.c/.h    - клавиатура(переключение раскладок)
     def.h            - настройки
 zarya-bg/
     main.c           - zarya-bg

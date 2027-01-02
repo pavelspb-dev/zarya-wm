@@ -155,6 +155,7 @@ typedef struct
         int16_t offset_y;
     } move;
 
+    bool xkb;
     uint32_t strut_left;
     uint32_t strut_right;
     uint32_t strut_top;
@@ -204,6 +205,10 @@ extern wm_t wm;
 // чтобы отключить raise-on-hover, замените на 0
 #define RAISE_ON_HOVER 1
 #define WM_NAME "ZaryaWM"
+
+
+#define LAYOUT_SWITCH_ALT_SHIFT
+// #define LAYOUT_SWITCH_SUPER_SPACE
 
 
 #define SUPPORT_DESKTOP_DECOR false

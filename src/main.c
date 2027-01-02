@@ -1,15 +1,19 @@
 #include <stdbool.h>
+#include <xcb/xkb.h>
 
 #include "def.h"
 #include "wm.h"
 #include "eventctl.h"
 #include "visual.h"
+#include "keyboard.h"
 
 
 int main()
 {
     wm_init(&wm);
     visual_init();
+    keyboard_init();
+
 
     while (true)
     {
@@ -83,6 +87,11 @@ int main()
                 case XCB_PROPERTY_NOTIFY:
                 {
                     handle_property_notify((xcb_property_notify_event_t *)generic_event);
+                    break;
+                }
+                case XCB_KEY_PRESS:
+                {
+                    handle_key_press();
                     break;
                 }
             }
