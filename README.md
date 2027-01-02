@@ -48,7 +48,7 @@ chmod +x build.sh
 
 Скрипт компилирует Zarya WM и zarya-bg с помощью GCC, результат компиляции будет в build/.
 
-Если Вы хотите скомпиллировать только WM, используйте build-wm.sh. Для zarya-bg -- build-bg.sh.
+Если Вы хотите скомпилировать только WM, используйте build-wm.sh. Для zarya-bg -- build-bg.sh.
 
 ### Запуск
 Запуск в Xephyr -- с помощью run.sh.
