@@ -28,5 +28,6 @@
 - Изменение курсора при наведении на кнопки или края фрейма
 - Частичная поддержка EWMH/ICCCM
 
-[Unreleased]: https://github.com/pavelspb-dev/zarya-wm/compare/v0.1...HEAD
+[Unreleased]: https://github.com/pavelspb-dev/zarya-wm/compare/v0.2...HEAD
+[0.2]: https://github.com/pavelspb-dev/zarya-wm/releases/tag/v0.2
 [0.1]: https://github.com/pavelspb-dev/zarya-wm/releases/tag/v0.1
