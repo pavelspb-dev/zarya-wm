@@ -223,6 +223,46 @@ void window_new(xcb_window_t client)
 
     new_window->support_wm_delete_window = is_support_wm_delete_window(client);
 
+    xcb_get_property_cookie_t cookie = xcb_get_property(wm.conn, 0, client, wm.atoms.motif_wm_hints, wm.atoms.motif_wm_hints, 0, 5);
+    xcb_get_property_reply_t *motif_props_reply = xcb_get_property_reply(wm.conn, cookie, NULL);
+
+    if (motif_props_reply && motif_props_reply->type == wm.atoms.motif_wm_hints && motif_props_reply->format == 32 && motif_props_reply->value_len >= 5)
+    {
+        uint32_t *props = (uint32_t *)xcb_get_property_value(motif_props_reply);
+        uint32_t flags = props[0];
+        uint32_t functions = props[1];
+        uint32_t decorations = props[2];
+
+        if (flags & MWM_HINTS_FUNCTIONS)
+        {
+            uint32_t funcs = functions;
+            if (funcs & MWM_FUNC_ALL)
+            {
+                funcs = (MWM_FUNC_RESIZE | MWM_FUNC_MOVE | MWM_FUNC_MINIMIZE | MWM_FUNC_MAXIMIZE | MWM_FUNC_CLOSE) & ~funcs;
+            }
+
+            new_window->support_maximize = funcs & MWM_FUNC_MAXIMIZE;
+            new_window->support_minimize = funcs & MWM_FUNC_MINIMIZE;
+            new_window->support_move = funcs & MWM_FUNC_MOVE;
+            new_window->support_resize = funcs & MWM_FUNC_RESIZE;
+        }
+
+        if (flags & MWM_HINTS_DECORATIONS)
+        {
+            uint32_t decor = decorations;
+            if (decor & MWM_DECOR_ALL)
+            {
+                decor = ~decor;
+            }
+
+            if (!(decor & MWM_DECOR_TITLE))
+            {
+                new_window->support_decor = false;
+            }
+        }
+    }
+    free(motif_props_reply);
+
 
     new_window->client = client;
     new_window->frame = XCB_NONE;

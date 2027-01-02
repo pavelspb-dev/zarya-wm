@@ -80,6 +80,7 @@ int main(int argc, char **argv)
     xcb_change_window_attributes(conn, screen->root, XCB_CW_BACK_PIXMAP, &pixmap);
     xcb_clear_area(conn, 0, screen->root, 0, 0, screen_width, screen_height);
     xcb_flush(conn);
+    free(xcb_get_input_focus_reply(conn, xcb_get_input_focus(conn), NULL));
     free(pixels);
     xcb_disconnect(conn);
 }

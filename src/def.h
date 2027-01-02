@@ -102,6 +102,7 @@ typedef struct
     xcb_atom_t net_wm_state_fullscreen;
     xcb_atom_t net_wm_strut_partial;
     xcb_atom_t net_workarea;
+    xcb_atom_t motif_wm_hints;
 } atoms_t;
 
 typedef enum

@@ -71,6 +71,7 @@ void wm_init(wm_t *wm)
     init_atom("_NET_WM_STATE_FULLSCREEN", &wm->atoms.net_wm_state_fullscreen);
     init_atom("_NET_WM_STRUT_PARTIAL", &wm->atoms.net_wm_strut_partial);
     init_atom("_NET_WORKAREA", &wm->atoms.net_workarea);
+    init_atom("_MOTIF_WM_HINTS", &wm->atoms.motif_wm_hints);
 
     // создание wmcw
     xcb_window_t wmcw = xcb_generate_id(wm->conn);

@@ -6,7 +6,11 @@
 
 ## [Unreleased]
 
+### Добавлено
+- Частичная поддержка _MOTIF_WM_HINTS
 
+### Исправлено
+- https://github.com/pavelspb-dev/zarya-wm/issues/4 Проблема с отрисовкой фона рабочего стола
 
 ## [0.2] — 2027-01-02
 
