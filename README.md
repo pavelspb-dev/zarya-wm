@@ -16,22 +16,23 @@ Zarya WM -- лёгкий оконный менеджер, написанный �
 ## Как скомпилировать
 
 ### Требования
-- Linux с X11 (Xorg или вложенный Xephyr).
-- Компилятор с поддержкой C23 (рекомендуется GCC 14+).
-- pkg-config.
-- libxcb с заголовками.
+- Linux с X11 (Xorg или вложенный Xephyr)
+- Компилятор с поддержкой C23 (рекомендуется GCC 14+)
+- pkg-config
+- libxcb с заголовками
+- (опционально) libjpeg-turbo для zarya-bg
 
 ### Установка зависимостей
 
 ```bash
 # Debian/Ubuntu
-sudo apt install gcc pkg-config libxcb1-dev xserver-xephyr alacritty
+sudo apt install gcc pkg-config libxcb1-dev xserver-xephyr alacritty libjpeg-turbo8-dev
 
 # Fedora
-sudo dnf install gcc pkgconf-pkg-config libxcb-devel xorg-x11-server-Xephyr alacritty
+sudo dnf install gcc pkgconf-pkg-config libxcb-devel xorg-x11-server-Xephyr alacritty libjpeg-turbo-devel
 
 # Arch Linux
-sudo pacman -S gcc pkgconf libxcb xorg-server-xephyr alacritty
+sudo pacman -S gcc pkgconf libxcb xorg-server-xephyr alacritty libjpeg-turbo
 ```
 
 ### Компиляция
@@ -45,20 +46,7 @@ chmod +x build.sh
 Если Вы хотите скомпиллировать только WM, используйте build-wm.sh. Для zarya-bg -- build-bg.sh.
 
 ### Запуск
-Запуск в Xephyr -- примерно так:
-```bash
-Xephyr -br -ac -noreset -screen 1800x800 :1 &
-XEPHYR_PID=$!
-sleep 1.5
-DISPLAY=:1 build/zaryawm &
-ZARYAWM_PID=$!
-sleep 0.2
-DISPLAY=:1 /путь/к/бинарнику/панели &
-PANEL_PID=$!
-wait "$ZARYAWM_PID"
-kill "$PANEL_PID"
-kill "$XEPHYR_PID"
-```
+Запуск в Xephyr -- с помощью run.sh.
 
 При запуске на основном X-сервере:
 ```bash
@@ -81,7 +69,11 @@ src/
     ewmh.c/.h        - EWMH, ICCCM
     visual.c/.h      - визуальные ресурсы и примитивы отрисовки
     def.h            - настройки
+zarya-bg/
+    main.c           - zarya-bg
 build.sh             - сборка
+build-bg.sh          - сборка zarya-bg
+build-wm.sh          - сборка WM
 run.sh               - скрипт для тестового запуска в Xephyr. Требует наличие alacritty в системе
 ```
 
