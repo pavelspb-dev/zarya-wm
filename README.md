@@ -1,6 +1,6 @@
 # Zarya WM
 
-![Zarya WM v0.1](screenshotes/zarya-wm-0.1.png)
+![Zarya WM v0.2](screenshotes/zarya-wm-0.2.png)
 
 Zarya WM -- лёгкий оконный менеджер, написанный на C + XCB.
 
