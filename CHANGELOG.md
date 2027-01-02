@@ -6,14 +6,19 @@
 
 ## [Unreleased]
 
+
+
+## [0.2] — 2027-01-02
+
 ### Добавлено
 - run.sh для тестового запуска в Xephyr
 - Отрисовка фона(.jpg) с помощью zarya-bg
-- Переключение раскладок клавиатуры с помощью XKB
+- Переключение раскладок клавиатуры с помощью Alt+Shift и/или Super+Space(настраивается в def.h)
 
 ### Исправлено
 - https://github.com/pavelspb-dev/zarya-wm/issues/1 Некорректное закрытие окон, поддерживающих WM_DELETE_WINDOW
 - https://github.com/pavelspb-dev/zarya-wm/issues/2 _NET_ACTIVE_WINDOW и _NET_CLIENT_LIST не обновляются без WM_DELETE_WINDOW
+- https://github.com/pavelspb-dev/zarya-wm/issues/3 UAF
 
 ## [0.1] — 2027-01-01
 
